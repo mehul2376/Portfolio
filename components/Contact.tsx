@@ -111,45 +111,65 @@ export default function Contact() {
               {[
                 {
                   href: "https://www.linkedin.com/in/mehul-kumar-195939289/",
-                  icon: <Linkedin size={20} className="flex-shrink-0 transition-transform duration-300 group-hover:scale-110" />,
+                  Icon: Linkedin,
                   label: "LinkedIn",
+                  expandedWidth: 130,
                 },
                 {
                   href: "https://github.com/mehul2376",
-                  icon: <Github size={20} className="flex-shrink-0 transition-transform duration-300 group-hover:scale-110" />,
+                  Icon: Github,
                   label: "GitHub",
+                  expandedWidth: 115,
                 },
                 {
                   href: "https://x.com/MehulKumar23456",
-                  icon: <Twitter size={20} className="flex-shrink-0 transition-transform duration-300 group-hover:scale-110" />,
+                  Icon: Twitter,
                   label: "Twitter",
+                  expandedWidth: 115,
                 },
-              ].map(({ href, icon, label }) => (
+              ].map(({ href, Icon, label, expandedWidth }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center overflow-hidden rounded-full glass-card border border-white/5 hover:border-primary/50 text-gray-400 hover:text-white cursor-pointer"
                   style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    overflow: "hidden",
                     height: "48px",
                     width: "48px",
                     paddingLeft: "14px",
                     paddingRight: "14px",
-                    transition: "width 0.35s ease, border-color 0.3s, color 0.3s",
+                    borderRadius: "999px",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "rgba(255,255,255,0.04)",
+                    backdropFilter: "blur(10px)",
+                    color: "#9ca3af",
+                    cursor: "pointer",
+                    textDecoration: "none",
+                    transition: "width 0.35s ease, border-color 0.3s, color 0.3s, box-shadow 0.3s",
+                    whiteSpace: "nowrap",
+                    pointerEvents: "auto",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.width = `${
-                      label === "LinkedIn" ? "130" : "115"
-                    }px`;
+                    const el = e.currentTarget as HTMLElement;
+                    el.style.width = `${expandedWidth}px`;
+                    el.style.borderColor = "rgba(0,210,255,0.4)";
+                    el.style.color = "#ffffff";
+                    el.style.boxShadow = "0 0 12px rgba(0,210,255,0.15)";
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.width = "48px";
+                    const el = e.currentTarget as HTMLElement;
+                    el.style.width = "48px";
+                    el.style.borderColor = "rgba(255,255,255,0.08)";
+                    el.style.color = "#9ca3af";
+                    el.style.boxShadow = "none";
                   }}
                 >
-                  <span className="flex items-center whitespace-nowrap gap-2">
-                    {icon}
-                    <span className="text-sm font-medium">{label}</span>
+                  <span style={{ display: "flex", alignItems: "center", gap: "8px", whiteSpace: "nowrap" }}>
+                    <Icon size={20} style={{ flexShrink: 0 }} />
+                    <span style={{ fontSize: "14px", fontWeight: 500 }}>{label}</span>
                   </span>
                 </a>
               ))}
