@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, FileText } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 
 export default function Resume() {
   return (
@@ -29,18 +29,16 @@ export default function Resume() {
           </h2>
           
           <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-            Download my resume to know more about my education, skills, projects, and AI/ML internship profile.
+            A downloadable resume is not available yet. Get in touch to request my resume or discuss my AI/ML work.
           </p>
 
           <a 
-            href="/Mehul_Kumar_Resume.pdf" 
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#contact"
             className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-primary text-black font-bold text-lg rounded-full overflow-hidden transition-transform hover:scale-105 shadow-[0_0_20px_rgba(0,210,255,0.4)]"
           >
             <span className="absolute inset-0 w-full h-full bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></span>
-            <span className="relative z-10">Download Resume</span>
-            <Download size={24} className="relative z-10 group-hover:-translate-y-1 transition-transform" />
+            <span className="relative z-10">Contact Me</span>
+            <ArrowRight size={24} className="relative z-10 group-hover:translate-x-1 transition-transform" />
           </a>
         </motion.div>
       </div>

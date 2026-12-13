@@ -10,6 +10,10 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Mehul Kumar | AI/ML Engineer",
   description: "Portfolio of Mehul Kumar, building intelligent machine learning solutions and AI-powered applications.",
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
